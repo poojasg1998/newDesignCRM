@@ -1,0 +1,7 @@
+{
+  "name": "sitecrm-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

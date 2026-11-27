@@ -1,0 +1,53 @@
+/* Dark mode: re-points the design's colour variables and fixes the places that hard-code white. */
+html[data-theme=dark]{
+  color-scheme:dark;
+  --ink:#EEF2FA;--ink2:#A9B6CE;--ink3:#76839E;--line:#26324A;--bg:#0A1020;--card:#121A2E;
+  --gray-50:#1A2338;
+  --blue-50:rgba(37,99,235,.18);--blue-100:rgba(96,140,250,.3);
+  --green-50:rgba(18,183,106,.15);--green-d:#4ADE9B;
+  --red-50:rgba(240,68,56,.16);--red-d:#FF8A82;
+  --amber-50:rgba(247,144,9,.15);--amber-d:#FFB547;
+  --violet-50:rgba(122,90,248,.18);--violet-d:#B7A4FF;
+  --teal-50:rgba(11,165,236,.15);--teal-d:#5CC8F5;
+  --pink-50:rgba(238,70,188,.15);--pink-d:#F5A0DD;
+  --orange-50:rgba(249,115,22,.15);
+  --sh:0 1px 2px rgba(0,0,0,.3);--sh2:0 6px 16px rgba(0,0,0,.35);
+}
+html[data-theme=dark] body,html[data-theme=dark] ion-app{background:var(--bg);color:var(--ink)}
+html[data-theme=dark] .ab,html[data-theme=dark] .tabbar,html[data-theme=dark] .bbar,html[data-theme=dark] .ut,
+html[data-theme=dark] .cd,html[data-theme=dark] .lc,html[data-theme=dark] .kc,html[data-theme=dark] .fc,html[data-theme=dark] .dc,
+html[data-theme=dark] .prj,html[data-theme=dark] .hc,html[data-theme=dark] .tmc,html[data-theme=dark] .srch,html[data-theme=dark] .chp,
+html[data-theme=dark] .oc,html[data-theme=dark] .btn,html[data-theme=dark] .inp,html[data-theme=dark] .crow,html[data-theme=dark] .lbx,
+html[data-theme=dark] .lgr,html[data-theme=dark] .plw a,html[data-theme=dark] .fo a,html[data-theme=dark] .qg a,html[data-theme=dark] .ivu,
+html[data-theme=dark] .ivpg span,html[data-theme=dark] .ex a,html[data-theme=dark] .sheet,html[data-theme=dark] .epop,html[data-theme=dark] .ccn,
+html[data-theme=dark] .tn,html[data-theme=dark] .selx{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] .sheet,html[data-theme=dark] .epop{background:#121A2E}
+html[data-theme=dark] .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-theme=dark] .btn.soft{background:var(--blue-50);border-color:transparent;color:#8AB0FF}
+html[data-theme=dark] .btn.wa{background:var(--green-50);border-color:transparent}
+html[data-theme=dark] .chp.on,html[data-theme=dark] .oc.on{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-theme=dark] .seg{background:#1A2338}
+html[data-theme=dark] .seg a.on{background:#2A3858;color:#fff}
+html[data-theme=dark] .sticky-sub{background:var(--bg)}
+html[data-theme=dark] .dc .gd,html[data-theme=dark] .btb tr.tot td{background:#0F1729}
+html[data-theme=dark] .btb th{background:rgba(37,99,235,.14)}
+html[data-theme=dark] .tabbar a b,html[data-theme=dark] .ib b{border-color:var(--card)}
+html[data-theme=dark] .tabbar .fab{border-color:var(--bg)}
+html[data-theme=dark] .av.on-dot,html[data-theme=dark] .av .on-dot{border-color:var(--card)}
+html[data-theme=dark] .chat{background:#0B1322}
+html[data-theme=dark] .msg.in{background:#1B2640;color:var(--ink)}
+html[data-theme=dark] .msg.out{background:#16503A;color:#fff}
+html[data-theme=dark] .cbar{background:#0F1729}
+html[data-theme=dark] .cbar .fld,html[data-theme=dark] .cbar .qr span{background:var(--card);border-color:var(--line)}
+html[data-theme=dark] .tli .dot{box-shadow:0 0 0 3px var(--card)}
+html[data-theme=dark] .grab{background:#33415E}
+html[data-theme=dark] .toggle{background:#3A4663}
+html[data-theme=dark] .toggle.on{background:var(--green)}
+html[data-theme=dark] .ivu.avail{background:rgba(18,183,106,.1);border-color:rgba(18,183,106,.4)}
+html[data-theme=dark] .ivu.hold{background:rgba(247,144,9,.1);border-color:rgba(247,144,9,.4)}
+html[data-theme=dark] .ivu.booked{background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.4)}
+html[data-theme=dark] .asg{background:rgba(247,144,9,.1);border-color:rgba(247,144,9,.3)}
+html[data-theme=dark] .step div span{background:var(--card)}
+html[data-theme=dark] .wsc{background:#fff;color:#101828}
+html[data-theme=dark] .sc-page,html[data-theme=dark] .sc-page>.view{background:var(--bg)}
+html[data-theme=dark] input,html[data-theme=dark] select{color:var(--ink)}

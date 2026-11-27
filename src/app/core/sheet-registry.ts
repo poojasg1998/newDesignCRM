@@ -1,0 +1,16 @@
+export const SHEET_REGISTRY: Record<string, { load: () => Promise<any>; data?: any; centered?: boolean }> = {
+  create: { load: () => import('../sheets/create/create.sheet').then(m => m.CreateSheet) },
+  update: { load: () => import('../sheets/update/update.sheet').then(m => m.UpdateSheet) },
+  status: { load: () => import('../sheets/status/status.sheet').then(m => m.StatusSheet) },
+  callsum: { load: () => import('../sheets/callsum/callsum.sheet').then(m => m.CallsumSheet) },
+  planadd: { load: () => import('../sheets/planadd/planadd.sheet').then(m => m.PlanaddSheet) },
+  fbassign: { load: () => import('../sheets/fbassign/fbassign.sheet').then(m => m.FbassignSheet) },
+  booking: { load: () => import('../sheets/booking/booking.sheet').then(m => m.BookingSheet) },
+  dayshare: { load: () => import('../sheets/dayshare/dayshare.sheet').then(m => m.DayshareSheet) },
+  reportshare: { load: () => import('../sheets/reportshare/reportshare.sheet').then(m => m.ReportshareSheet) },
+  pop: { load: () => import('../sheets/pop/pop.sheet').then(m => m.PopSheet), centered: true },
+  statusmeeting: { load: () => import('../sheets/status/status.sheet').then(m => m.StatusSheet), data: { step: 'statusmeeting' } },
+  statusother: { load: () => import('../sheets/status/status.sheet').then(m => m.StatusSheet), data: { step: 'statusother' } },
+  statustech: { load: () => import('../sheets/status/status.sheet').then(m => m.StatusSheet), data: { step: 'statustech' } },
+  statusrun: { load: () => import('../sheets/status/status.sheet').then(m => m.StatusSheet), data: { step: 'statusrun' } },
+};
