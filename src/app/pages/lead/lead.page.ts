@@ -26,7 +26,7 @@ import { SheetService } from '../../core/sheet.service';
         @case ('activity') { <sc-lead-history [filter]="f()" (pick)="nav.setQuery({ f: $event })" /> }
         @case ('calls') { <sc-call-history [filter]="f()" (pick)="nav.setQuery({ f: $event })" /> }
         @default {
-          <div class="cd mb2"><div class="cdh"><h3>Stage</h3><span class="sp"></span><sc-pill tone="violet">USV Fix</sc-pill></div>
+          <div class="cd mb2"><div class="cdh"><h3>Stage</h3><span class="sp"></span><sc-pill tone="violet">USV Fix</sc-pill><a class="lk" style="margin-left:8px" (click)="sheets.open('update')"><i class="ti ti-pencil"></i>Change</a></div>
             <div class="step">@for (s of steps; track s.label; let i = $index) {
               <div [class]="s.state">@if (s.state === 'dn') { <span><i class="ti ti-check"></i></span> } @else if (s.state === 'cu') { <span>{{ i + 1 }}</span> } @else { <span></span> }{{ s.label }}</div>
             }</div></div>
