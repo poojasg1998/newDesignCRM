@@ -1,8 +1,11 @@
 import { Component, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
 import { NavService } from '../../core/nav.service';
 import { SessionService } from '../../core/session.service';
+import { AuthService } from '../../core/auth.service';
+import { LeadsStore } from '../../core/leads.store';
+import { crmBrain } from '../../core/crm-brain';
 import { AiAnswerComponent } from '../../shared/ai-answer.component';
-import { AI_LEAD, AiBlock, aiBrain } from '../../data/assistant.data';
+import { AiBlock } from '../../data/assistant.data';
 
 type Msg = { k: 'user'; text: string } | { k: 'bot'; blocks: AiBlock[] } | { k: 'typing' };
 
@@ -25,7 +28,7 @@ const MSGS = signal<Msg[]>([]);
         </header>
         <div class="aim" #aim>
           @if (!msgs().length) {
-            <div class="aiw"><span class="lg"><i class="ti ti-sparkles"></i></span><h4>Hi {{ session.name() }}, how can I help?</h4><p>Ask in plain words. I answer from your CRM: leads, follow-ups, calls, site visits, deals, payments and inventory.</p></div>
+            <div class="aiw"><span class="lg"><i class="ti ti-sparkles"></i></span><h4>Hi {{ session.name() }}, how can I help?</h4><p>Ask in plain words how anything in this CRM works, or about your own leads. I only talk about the features your login has.</p></div>
             @for (g of brain().groups(); track g.g) {
               <p class="aig">{{ g.g }}@if (g.sub) { <span>{{ g.sub }}</span> }</p>
               <div class="aicd">@for (x of g.items; track x.id) { <div class="air ais" (click)="send(x.id)"><i class="ti ti-{{ x.ic }}"></i><div><b>{{ x.q }}</b></div><i class="ti ti-chevron-right"></i></div> }</div>
@@ -45,7 +48,7 @@ const MSGS = signal<Msg[]>([]);
     </main>
     <div class="aif aidk">
       @if (msgs().length) { <div class="aiqs">@for (c of brain().chips(); track c.id) { <span class="aich" (click)="send(c.id)">{{ c.label }}</span> }</div> }
-      <div class="aii"><input #q placeholder="Ask about leads, follow-ups, deals..." autocomplete="off" (keydown.enter)="send(q.value); q.value = ''"><span class="mic"><i class="ti ti-microphone"></i></span><span class="snd" (click)="send(q.value); q.value = ''"><i class="ti ti-send"></i></span></div>
+      <div class="aii"><input #q placeholder="Ask how to add a lead, close a deal..." autocomplete="off" (keydown.enter)="send(q.value); q.value = ''"><span class="mic"><i class="ti ti-microphone"></i></span><span class="snd" (click)="send(q.value); q.value = ''"><i class="ti ti-send"></i></span></div>
     </div>
   </div>`,
 })
@@ -53,7 +56,10 @@ export class AssistantPage {
   nav = inject(NavService);
   session = inject(SessionService);
   msgs = MSGS;
-  brain = computed(() => aiBrain({ tl: this.session.isLeader(), me: this.session.name(), lead: AI_LEAD }));
+  private auth = inject(AuthService);
+  private store = inject(LeadsStore);
+  /** answers come from the built-in CRM guide and from the user's own leads */
+  brain = computed(() => crmBrain({ auth: this.auth, session: this.session, store: this.store }));
   @ViewChild('view') view!: ElementRef<HTMLElement>;
   private busy = false;
 

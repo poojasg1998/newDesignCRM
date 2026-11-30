@@ -34,7 +34,8 @@ export class AuthService {
     if (!u) return [];
     if (u.role === 'super') return ALL_PERMS;
     const a = this.accounts.find(u.id);
-    return a ? this.accounts.effectivePerms(a) : [];
+    /** the Assistant is help for everyone, so it is always on (not a switchable feature) */
+    return a ? [...this.accounts.effectivePerms(a), 'm_assistant'] : [];
   });
   /** can('a') or can('a|b') (any of them) */
   can(perm: string) { const p = this.permissions(); return perm.split('|').some(x => p.includes(x)); }

@@ -29,7 +29,6 @@ export const PERM_GROUPS: PermGroup[] = [
     { key: 'm_deals', label: 'Deals', sub: 'Pending, requests and booked deals', icon: 'file-dollar' },
     { key: 'm_reports', label: 'Reports', sub: 'Activities, hourly and sources', icon: 'chart-bar' },
     { key: 'm_automation', label: 'Automation', sub: 'Rules and auto replies', icon: 'bolt', leaderOnly: true },
-    { key: 'm_assistant', label: 'Assistant', sub: 'Ask about leads and reports', icon: 'sparkles' },
     { key: 'm_documents', label: 'Documents', sub: 'Brochures, plans, KYC', icon: 'folder' },
     { key: 'm_whatsapp', label: 'WhatsApp', sub: 'Chats, campaigns and the WhatsApp buttons', icon: 'brand-whatsapp' },
     { key: 'm_contacts', label: 'Contacts', sub: 'Customers and channel partners', icon: 'address-book' },
