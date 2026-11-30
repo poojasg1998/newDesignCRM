@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { AppBarComponent } from '../../shared/appbar.component';
 import { KIT } from '../../shared/kit';
+import { AuthService } from '../../core/auth.service';
 import { ThemeService } from '../../core/theme.service';
 import { NavService } from '../../core/nav.service';
 import { SessionService } from '../../core/session.service';
@@ -41,7 +42,7 @@ import { SETTINGS_GROUPS } from '../../data/work.data';
         <a class="row" (click)="nav.go('logs')"><sc-itile icon="logs" tone="violet" size="sm" /><div class="tx"><b style="font-weight:500">Logs</b><small>Audit and error logs</small></div><i class="ti ti-chevron-right"></i></a>
         <a class="row" (click)="nav.go('messages')"><sc-itile icon="message-report" tone="amber" size="sm" /><div class="tx"><b style="font-weight:500">System messages</b><small>What you see when something fails</small></div><i class="ti ti-chevron-right"></i></a>
       </div>
-      <div class="cd" style="margin-top:14px"><div class="row" style="color:var(--red-d)"><sc-itile icon="logout" tone="red" size="sm" /><div class="tx"><b>Log out</b></div></div></div>
+      <div class="cd" style="margin-top:14px"><div class="row" style="color:var(--red-d);cursor:pointer" (click)="auth.logout()"><sc-itile icon="logout" tone="red" size="sm" /><div class="tx"><b>Log out</b></div></div></div>
       <p class="mut" style="text-align:center;font-size:11px;margin-top:14px">SiteCRM for Android · v4.2.0 (418)</p>
     </div></main>
   </div>`,
@@ -53,6 +54,7 @@ export class SettingsPage {
   roles: [string, string][] = [['leader', 'Team leader'], ['executive', 'Sales executive']];
   tg = signal<Record<string, boolean>>(Object.fromEntries(SETTINGS_GROUPS.flatMap((g, gi) => g.rows.map((r, ri) => [gi + '-' + ri, !!r.toggle]))));
   theme = inject(ThemeService);
+  auth = inject(AuthService);
   flip(k: string) {
     const row = this.groups.flatMap((g, gi) => g.rows.map((r, ri) => ({ r, key: gi + '-' + ri }))).find(x => x.key === k);
     if (row?.r.label === 'Dark mode') { this.theme.set(!this.theme.dark()); return; }

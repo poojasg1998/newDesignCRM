@@ -4,7 +4,7 @@ import { FU } from './mock';
 export type FuRow = (typeof FU)[number];
 export { FU };
 
-export interface FuGroup { label: string; rows: { f: FuRow; extra?: { text: string; tone: 'blue' | 'red'; icon?: string } }[] }
+export interface FuGroup { label: string; rows: { f: FuRow; id?: string; extra?: { text: string; tone: 'blue' | 'red'; icon?: string } }[] }
 
 const plain = (rows: FuRow[]) => rows.map(f => ({ f }));
 const withTag = (rows: FuRow[], tags: string[], tone: 'blue' | 'red', icon?: string) => rows.map((f, i) => ({ f, extra: { text: tags[i], tone, icon } }));

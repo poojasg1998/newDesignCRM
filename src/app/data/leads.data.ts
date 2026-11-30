@@ -81,7 +81,7 @@ export const CALLS_EXTRA_CONNECTED: CallRow[] = [['Gowtham S', 'Vijay', '1:38 PM
 export const CALLS_EXTRA_NC: CallRow[] = [['Bhavana R', 'Kiran', '1:35 PM', '00:00:00', 'out', 0, 0], ['Imran Pasha', 'Shantha', '1:31 PM', '00:00:00', 'out', 0, 0]];
 export const CALL_STATS: { key: string; label: string; n: number; icon: string; tone: Tone }[] = [
   { key: 'all', label: 'Total', n: 147, icon: 'phone', tone: 'blue' }, { key: 'connected', label: 'Connected', n: 48, icon: 'phone-check', tone: 'green' },
-  { key: 'nc', label: 'Not connected', n: 99, icon: 'phone-off', tone: 'amber' }, { key: 'missed', label: 'Missed', n: 1, icon: 'phone-x', tone: 'red' },
+  { key: 'nc', label: 'Not connected', n: 99, icon: 'phone-off', tone: 'violet' }, { key: 'missed', label: 'Missed', n: 1, icon: 'phone-x', tone: 'red' },
 ];
 export const CALL_RANGES = ['Today', 'Yesterday', 'Last 7 days', 'Custom'];
 

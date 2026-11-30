@@ -15,7 +15,7 @@ import { clock12 } from '../../core/ui';
       <a class="ib" (click)="nav.back('chat')"><i class="ti ti-arrow-left"></i></a>
       <sc-avatar name="Rahul Sharma" size="sm"><span class="on-dot"></span></sc-avatar>
       <div class="tt" style="padding-left:4px;cursor:pointer" (click)="nav.go('lead')"><h1 style="font-size:16px">Rahul Sharma</h1><small>3 BHK · GR Samskruthi · online</small></div>
-      <a class="ib" (click)="nav.go('calls')"><i class="ti ti-phone"></i></a><a class="ib"><i class="ti ti-dots-vertical"></i></a>
+      <a class="ib" (click)="nav.call('Rahul Sharma')"><i class="ti ti-phone"></i></a><a class="ib"><i class="ti ti-dots-vertical"></i></a>
     </header>
     <main class="view" #scroller>
       <div class="chat">

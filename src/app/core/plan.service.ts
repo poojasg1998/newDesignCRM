@@ -31,7 +31,8 @@ const RAW: Raw[] = [
 ];
 const SEED = (): PlanState => ({
   n: 200, sug: [],
-  items: RAW.map((x, i) => ({ id: i + 1, day: x[0], f: x[1], t: x[2], ty: x[3], title: x[4], done: !!x[5], crm: x[6].includes('c'), carried: x[6].includes('y'), rem: x[6].includes('b'), rep: x[6].includes('r') })),
+  /** starts empty: the plan only has what the user adds */
+  items: [] as PlanItem[],
 });
 const KEY = 'sitecrm-planner-m';
 

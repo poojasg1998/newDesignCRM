@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { AuthService } from '../../core/auth.service';
 import { SheetService } from '../../core/sheet.service';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
@@ -34,7 +35,7 @@ import { VISITS, VISIT_PLAN, VISIT_STATUS_TONE, VISIT_TYPE_TONE, VisitRow, WA_VI
     </div>
     <div class="ft">
       <div class="nx"><i class="ti ti-message-2" style="color:var(--ink3)"></i><span>{{ date ? 'No remarks' : 'Pickup from Bellandur' }}</span></div>
-      <a class="rb c sm" (click)="$event.stopPropagation(); nav.go('calls')"><i class="ti ti-phone"></i></a>
+      <a class="rb c sm" (click)="$event.stopPropagation(); nav.call()"><i class="ti ti-phone"></i></a>
       <a class="btn sm soft" (click)="$event.stopPropagation()"><i class="ti ti-navigation"></i>Directions</a>
     </div>
   </div>
@@ -76,7 +77,7 @@ import { VISITS, VISIT_PLAN, VISIT_STATUS_TONE, VISIT_TYPE_TONE, VisitRow, WA_VI
         <div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap">9 visits fixed over WhatsApp</b><small class="sec nw" style="font-size:11.5px">Auto-confirmed from chat replies</small></div>
       </div>
       @for (w of wa; track w[0]) {
-        <div class="dc" (click)="nav.go('chat')">
+        <div class="dc" (click)="auth.can('m_whatsapp') && nav.go('chat')">
           <div class="tp"><sc-avatar [name]="w[0]" />
             <div class="tx"><b>{{ w[0] }}</b><p><i class="ti ti-building" style="font-size:13px;vertical-align:-2px"></i> {{ w[1] }}</p>
               <p class="mut" style="font-size:11.5px"><i class="ti ti-message-circle" style="font-size:13px;vertical-align:-2px;color:var(--wa)"></i> {{ w[4] }}</p></div>
@@ -84,7 +85,7 @@ import { VISITS, VISIT_PLAN, VISIT_STATUS_TONE, VISIT_TYPE_TONE, VisitRow, WA_VI
           </div>
           <div class="ft">
             <div class="nx"><i class="ti ti-calendar" style="color:var(--blue)"></i><b>{{ w[2] }}</b><span>· {{ w[3] }}</span></div>
-            <a class="rb w sm" (click)="$event.stopPropagation(); nav.go('chat')"><i class="ti ti-brand-whatsapp"></i></a>
+            @if (auth.can('m_whatsapp')) { <a class="rb w sm" (click)="$event.stopPropagation(); nav.go('chat')"><i class="ti ti-brand-whatsapp"></i></a> }
             <a class="btn sm soft" (click)="$event.stopPropagation()"><i class="ti ti-navigation"></i>Directions</a>
           </div>
         </div>
@@ -95,6 +96,7 @@ import { VISITS, VISIT_PLAN, VISIT_STATUS_TONE, VISIT_TYPE_TONE, VisitRow, WA_VI
 })
 export class VisitsPage {
   nav = inject(NavService);
+  auth = inject(AuthService);
   sheets = inject(SheetService);
   visits = VISITS; wa = WA_VISITS; typeTone = VISIT_TYPE_TONE; statusTone = VISIT_STATUS_TONE;
   tabs: [string, string, number?][] = [['today', 'Today', 7], ['weekend', 'Weekend'], ['weekday', 'Weekday'], ['whatsapp', 'WhatsApp']];

@@ -1,5 +1,8 @@
 /** STATIC SAMPLE DATA. Replace with API calls (see the matching services) once the API is ready. */
-export type LeadRow = [name: string, phone: string, bhk: string, project: string, source: string, stage: string, next: string, nextAction: string, executive: string];
+export type LeadRow = [name: string, phone: string, bhk: string, project: string, source: string, stage: string, next: string, nextAction: string, executive: string, owner?: string, id?: string, budget?: string, remarks?: string, created?: number, hist?: LeadEvent[]];
+
+/** One line in a lead's history */
+export interface LeadEvent { icon: string; tone: string; title: string; text?: string; by: string; at: number }
 
 export const PROJECTS = ['GR Samskruthi', 'GR Sitara', 'GR Swara', 'Reviva By SSI', 'Ranav Tranquil Haven'];
 export const EXEC = ['Kiran', 'Shantha', 'Sridhar M', 'Hemanth', 'Poornima', 'Rejoy', 'Vijay'];

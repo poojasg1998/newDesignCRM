@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteCRM App Flow</title>
+<style>
+  :root{--navy:#0E1E3D;--blue:#2563EB;--blue50:#EEF4FF;--green:#12B76A;--green50:#ECFDF3;--amber:#F79009;--amber50:#FFFAEB;--red:#F04438;--red50:#FEF3F2;--violet:#7A5AF8;--violet50:#F4F3FF;--ink:#101828;--ink2:#475467;--line:#D0D5DD;--bg:#F5F7FB}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;padding:28px 18px 60px}
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{font-size:28px;color:var(--navy)} .sub{color:var(--ink2);margin:4px 0 26px}
+  h2{font-size:18px;margin:34px 0 4px;color:var(--navy)} h2+p{color:var(--ink2);font-size:13px;margin-bottom:14px}
+  .card{background:#fff;border:1px solid #EAECF0;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .row{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:wrap}
+  .col{display:flex;flex-direction:column;align-items:center;gap:0}
+  .box{border-radius:12px;padding:10px 14px;min-width:150px;max-width:220px;text-align:center;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:13px}
+  .box small{display:block;font-weight:400;color:var(--ink2);font-size:11.5px;margin-top:2px}
+  .b{background:var(--blue50);border-color:#B2CCFF;color:#1D4ED8}.g{background:var(--green50);border-color:#A6F4C5;color:#067647}
+  .a{background:var(--amber50);border-color:#FEDF89;color:#B54708}.r{background:var(--red50);border-color:#FECDCA;color:#B42318}
+  .v{background:var(--violet50);border-color:#D9D6FE;color:#5925DC}.n{background:var(--navy);border-color:var(--navy);color:#fff}.n small{color:#9FB0CF}
+  .arrow{color:var(--ink2);font-size:20px;line-height:1;padding:4px 10px;align-self:center}
+  .down{color:var(--ink2);font-size:20px;line-height:1;padding:3px 0;text-align:center}
+  .tag{font-size:11px;font-weight:600;color:var(--ink2);text-align:center;padding:2px 6px}
+  .split{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:2px}
+  .lane{display:flex;flex-direction:column;align-items:center;gap:0;flex:1;min-width:220px}
+  .lane>h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-top:1px solid #EAECF0;vertical-align:top}th{background:var(--bg);font-size:11.5px;color:var(--ink2);border-top:0}
+  code{background:var(--bg);border-radius:6px;padding:1px 6px;font-size:12px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}.legend span{font-size:12px;padding:3px 10px;border-radius:8px;border:1.5px solid}
+  @media print{body{background:#fff}.card{box-shadow:none}}
+
+  @page{size:A4;margin:12mm}
+  .pg1{page-break-after:always;break-after:page}
+  .pg1 h1{font-size:22px;margin-bottom:2px}
+  .pg1 .sub{margin-bottom:10px}
+  .card,.row,.split,table{page-break-inside:avoid;break-inside:avoid}
+  h2{page-break-after:avoid;break-after:avoid}
+  body{padding:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="pg1"><h1>SiteCRM mobile app: who does what</h1><p class="sub">Super admin, admin and executive. Top to bottom is the order things happen.</p><svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" width="1280" height="1258" viewBox="0 0 1280 1258" font-family="Segoe UI, Poppins, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F79009"/></marker></defs>
+<rect width="1280" height="1258" fill="#F5F7FB"/>
+<text x="640" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#0E1E3D">SiteCRM: who does what</text>
+<text x="640" y="60" text-anchor="middle" font-size="13" fill="#475467">Top to bottom is the order things happen. Dashed arrows between columns are hand-offs.</text>
+<rect x="20" y="76" width="400" height="1152" rx="18" fill="#F4F3FF" stroke="#7A5AF8" stroke-opacity=".35"/>
+<rect x="20" y="76" width="400" height="40" rx="18" fill="#7A5AF8"/><rect x="20" y="96" width="400" height="20" fill="#7A5AF8"/>
+<text x="220" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" letter-spacing="1">SUPER ADMIN</text>
+<rect x="440" y="76" width="400" height="1152" rx="18" fill="#ECFDF3" stroke="#12B76A" stroke-opacity=".35"/>
+<rect x="440" y="76" width="400" height="40" rx="18" fill="#12B76A"/><rect x="440" y="96" width="400" height="20" fill="#12B76A"/>
+<text x="640" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" letter-spacing="1">ADMIN</text>
+<rect x="860" y="76" width="400" height="1152" rx="18" fill="#EEF4FF" stroke="#2563EB" stroke-opacity=".35"/>
+<rect x="860" y="76" width="400" height="40" rx="18" fill="#2563EB"/><rect x="860" y="96" width="400" height="20" fill="#2563EB"/>
+<text x="1060" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" letter-spacing="1">EXECUTIVE</text>
+<line x1="220" y1="194" x2="220" y2="218" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="220" y1="278" x2="220" y2="302" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="220" y1="362" x2="220" y2="386" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="220" y1="446" x2="220" y2="470" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="640" y1="614" x2="640" y2="638" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="640" y1="698" x2="640" y2="722" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="640" y1="782" x2="640" y2="806" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="640" y1="866" x2="640" y2="1058" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="640" y1="1118" x2="640" y2="1142" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1060" y1="866" x2="1060" y2="890" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1060" y1="950" x2="1060" y2="974" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1060" y1="1034" x2="1060" y2="1058" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1060" y1="1118" x2="1060" y2="1142" stroke="#475467" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M380,501 C430,501 430,585 480,585" fill="none" stroke="#475467" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<rect x="379.1" y="523" width="101.8" height="21" rx="10" fill="#fff" stroke="#475467"/><text x="430" y="538" text-anchor="middle" font-size="11.5" font-weight="600" fill="#344054">login details</text>
+<path d="M800,753 C850,753 850,837 900,837" fill="none" stroke="#475467" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<rect x="759.5" y="775" width="181" height="21" rx="10" fill="#fff" stroke="#475467"/><text x="850" y="790" text-anchor="middle" font-size="11.5" font-weight="600" fill="#344054">executive account created</text>
+<path d="M800,837 C850,837 850,921 900,921" fill="none" stroke="#475467" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<rect x="743" y="859" width="214" height="21" rx="10" fill="#fff" stroke="#475467"/><text x="850" y="874" text-anchor="middle" font-size="11.5" font-weight="600" fill="#344054">lead appears for the executive</text>
+<line x1="900" y1="1089" x2="800" y2="1089" stroke="#F79009" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arw)"/>
+<rect x="792.5" y="1069" width="115" height="21" rx="10" fill="#fff" stroke="#F79009"/><text x="850" y="1084" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B54708">closing request</text>
+<line x1="800" y1="1173" x2="900" y2="1173" stroke="#F79009" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arw)"/>
+<rect x="789.2" y="1153" width="121.6" height="21" rx="10" fill="#fff" stroke="#F79009"/><text x="850" y="1168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B54708">approve / reject</text>
+<rect x="60" y="136" width="320" height="58" rx="12" fill="#0E1E3D" stroke="#0E1E3D" stroke-width="1.5"/>
+<text x="220" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Sign in</text>
+<text x="220" y="177" text-anchor="middle" font-size="11" fill="#9FB0CF">username: superadmin</text>
+<rect x="60" y="220" width="320" height="58" rx="12" fill="#fff" stroke="#7A5AF8" stroke-width="1.5"/>
+<text x="220" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Client accounts console</text>
+<text x="220" y="261" text-anchor="middle" font-size="11" fill="#475467">list of all admin accounts</text>
+<rect x="60" y="304" width="320" height="58" rx="12" fill="#fff" stroke="#7A5AF8" stroke-width="1.5"/>
+<text x="220" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Add admin account</text>
+<text x="220" y="345" text-anchor="middle" font-size="11" fill="#475467">client name, admin name, username, password</text>
+<rect x="60" y="388" width="320" height="58" rx="12" fill="#fff" stroke="#7A5AF8" stroke-width="1.5"/>
+<text x="220" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Choose the features</text>
+<text x="220" y="429" text-anchor="middle" font-size="11" fill="#475467">add lead, add executive, stages, call details,</text>
+<text x="220" y="442" text-anchor="middle" font-size="11" fill="#475467">modules</text>
+<rect x="60" y="472" width="320" height="58" rx="12" fill="#ECFDF3" stroke="#A6F4C5" stroke-width="1.5"/>
+<text x="220" y="496" text-anchor="middle" font-size="14" font-weight="700" fill="#067647">Give the login to the client</text>
+<text x="220" y="513" text-anchor="middle" font-size="11" fill="#067647">username + password</text>
+<rect x="480" y="556" width="320" height="58" rx="12" fill="#0E1E3D" stroke="#0E1E3D" stroke-width="1.5"/>
+<text x="640" y="580" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Sign in</text>
+<text x="640" y="597" text-anchor="middle" font-size="11" fill="#9FB0CF">with the details from the super admin</text>
+<rect x="480" y="640" width="320" height="58" rx="12" fill="#fff" stroke="#12B76A" stroke-width="1.5"/>
+<text x="640" y="664" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Home</text>
+<text x="640" y="681" text-anchor="middle" font-size="11" fill="#475467">sees ALL leads, filters by executive</text>
+<rect x="480" y="724" width="320" height="58" rx="12" fill="#fff" stroke="#12B76A" stroke-width="2.5"/>
+<text x="640" y="748" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Add executive</text>
+<text x="640" y="765" text-anchor="middle" font-size="11" fill="#475467">More > Add executive, or Team > +</text>
+<rect x="480" y="808" width="320" height="58" rx="12" fill="#fff" stroke="#12B76A" stroke-width="2.5"/>
+<text x="640" y="832" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Add lead and assign</text>
+<text x="640" y="849" text-anchor="middle" font-size="11" fill="#475467">pick one of their own executives</text>
+<rect x="900" y="808" width="320" height="58" rx="12" fill="#0E1E3D" stroke="#0E1E3D" stroke-width="1.5"/>
+<text x="1060" y="832" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Sign in</text>
+<text x="1060" y="849" text-anchor="middle" font-size="11" fill="#9FB0CF">with the details from the admin</text>
+<rect x="900" y="892" width="320" height="58" rx="12" fill="#fff" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1060" y="916" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Home</text>
+<text x="1060" y="933" text-anchor="middle" font-size="11" fill="#475467">sees ONLY the leads assigned to them</text>
+<rect x="900" y="976" width="320" height="58" rx="12" fill="#fff" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1060" y="1000" text-anchor="middle" font-size="14" font-weight="700" fill="#101828">Open lead, call, update stage</text>
+<text x="1060" y="1017" text-anchor="middle" font-size="11" fill="#475467">Follow up, Interested, USV, RSV, FN</text>
+<rect x="900" y="1060" width="320" height="58" rx="12" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1.5"/>
+<text x="1060" y="1084" text-anchor="middle" font-size="14" font-weight="700" fill="#B54708">Closed: send closing request</text>
+<text x="1060" y="1101" text-anchor="middle" font-size="11" fill="#B54708">closing date + time. Lead keeps its stage</text>
+<rect x="480" y="1060" width="320" height="58" rx="12" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1.5"/>
+<text x="640" y="1084" text-anchor="middle" font-size="14" font-weight="700" fill="#B54708">Closing request arrives</text>
+<text x="640" y="1101" text-anchor="middle" font-size="11" fill="#B54708">bell + card on Home, Deals > Requests</text>
+<rect x="480" y="1144" width="320" height="58" rx="12" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1.5"/>
+<text x="640" y="1168" text-anchor="middle" font-size="14" font-weight="700" fill="#B54708">Approve or Reject</text>
+<text x="640" y="1185" text-anchor="middle" font-size="11" fill="#B54708">buttons on Home, Deals and the lead page</text>
+<rect x="900" y="1144" width="320" height="58" rx="12" fill="#ECFDF3" stroke="#A6F4C5" stroke-width="1.5"/>
+<text x="1060" y="1168" text-anchor="middle" font-size="14" font-weight="700" fill="#067647">Result</text>
+<text x="1060" y="1185" text-anchor="middle" font-size="11" fill="#067647">Approved: lead is Booked. Rejected: back to</text>
+<text x="1060" y="1198" text-anchor="middle" font-size="11" fill="#067647">its stage</text>
+</svg></div><h2>1. Sign in and who goes where</h2>
+  <p>One login page for everyone. The account decides which screens and features appear.</p>
+  <div class="card">
+    <div class="col">
+      <div class="box n">Login page<small>username + password</small></div><div class="down">&#8595;</div>
+      <div class="box a">Check account<small>exists, password right, account switched on?</small></div>
+      <div class="down">&#8595;</div>
+      <div class="split" style="width:100%">
+        <div class="lane"><div class="box b">Super admin<small>superadmin</small></div><div class="down">&#8595;</div><div class="box n">Client accounts console<small>create admins, pick their features</small></div></div>
+        <div class="lane"><div class="box g">Admin<small>team-leader view</small></div><div class="down">&#8595;</div><div class="box n">Home<small>all of their leads, executive filter, Needs action</small></div></div>
+        <div class="lane"><div class="box v">Executive<small>belongs to one admin</small></div><div class="down">&#8595;</div><div class="box n">Home<small>only the leads assigned to them</small></div></div>
+        <div class="lane"><div class="box r">Wrong password / switched off</div><div class="down">&#8595;</div><div class="box">Error message<small>stay on login</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. Super admin: create an admin and choose features</h2>
+  <p>The super admin controls which features each client admin gets. Executives inherit their admin's features, minus admin-only ones.</p>
+  <div class="card">
+    <div class="row">
+      <div class="box b">Add admin account<small>client name, admin name, username, password</small></div><div class="arrow">&#8594;</div>
+      <div class="box b">Choose features<small>toggle each one</small></div><div class="arrow">&#8594;</div>
+      <div class="box a">Rules checked<small>Assign leads goes with Add executive; Deals needs Closed + Add executive</small></div><div class="arrow">&#8594;</div>
+      <div class="box g">Save<small>share username + password with the client</small></div>
+    </div>
+    <table style="margin-top:18px">
+      <tr><th>Group</th><th>Features the super admin can switch on or off</th></tr>
+      <tr><td>Leads</td><td>Add lead, Assign leads</td></tr>
+      <tr><td>Team</td><td>Add executive, Team and attendance</td></tr>
+      <tr><td>Calling</td><td>Call details and recordings (off = only a call button, no call screens)</td></tr>
+      <tr><td>Stage updates</td><td>Follow up, Interested, Not interested, USV, RSV, FN, Closed (booked), Junk</td></tr>
+      <tr><td>Modules</td><td>Inventory, Deals, Reports, Automation, Assistant, Documents, WhatsApp, Contacts, Properties, Tasks, Planner and day summary, Logs</td></tr>
+    </table>
+  </div>
+
+  <h2>3. Admin: from executive to lead to stage</h2>
+  <div class="card">
+    <div class="row">
+      <div class="box g">Add executive<small>name, username, password</small></div><div class="arrow">&#8594;</div>
+      <div class="box g">Add lead<small>name, mobile, project, source, budget</small></div><div class="arrow">&#8594;</div>
+      <div class="box a">Assign to<small>only this admin's executives (none yet: "Add an executive first")</small></div><div class="arrow">&#8594;</div>
+      <div class="box n">New lead<small>stage New, counts as Untouched</small></div>
+    </div>
+    <div class="down" style="margin-top:6px">&#8595;</div>
+    <div class="row">
+      <div class="box g">Update status<small>only the stages switched on</small></div><div class="arrow">&#8594;</div>
+      <div class="box">Follow up / Interested<small>pick next date + time</small></div><div class="arrow">&#8594;</div>
+      <div class="box">USV &#8594; RSV &#8594; FN<small>site visits and negotiation</small></div><div class="arrow">&#8594;</div>
+      <div class="box g">Closed (booked)<small>date + time, books straight away</small></div>
+    </div>
+    <p class="tag" style="margin-top:10px">Not interested and Junk end the lead (shown as a red last step). A stage is ticked only if the lead really went through it.</p>
+  </div>
+
+  <h2>4. Closing a deal: executive request and admin approval</h2>
+  <p>An executive can never book a deal alone. The admin approves or rejects.</p>
+  <div class="card">
+    <div class="split">
+      <div class="lane"><h3>Executive</h3>
+        <div class="box v">Open a lead</div><div class="down">&#8595;</div>
+        <div class="box v">Update status &#8594; Closed<small>closing date + time</small></div><div class="down">&#8595;</div>
+        <div class="box a">Send request<small>lead keeps its stage; shows in Closing tab</small></div></div>
+      <div class="lane"><h3>Admin</h3>
+        <div class="box g">Bell + card on Home<small>also Deals &#8594; Requests, lead page</small></div><div class="down">&#8595;</div>
+        <div class="box a">Approve or Reject</div><div class="down">&#8595;</div>
+        <div class="split" style="gap:10px"><div class="box g">Approve<small>lead becomes Booked</small></div><div class="box r">Reject<small>lead returns to its stage; request goes to Rejected</small></div></div></div>
+    </div>
+    <p class="tag" style="margin-top:12px">If an admin closes a lead, it books directly with no request.</p>
+  </div>
+
+  <h2>5. Screens and where the numbers come from</h2>
+  <div class="card">
+    <table>
+      <tr><th>Screen</th><th>What it shows</th></tr>
+      <tr><td>Home</td><td>Total leads, follow-ups due, deals won; lead pipeline (New + enabled stages); Needs action tiles (only counts above 0); closing requests; today's follow-ups</td></tr>
+      <tr><td>Leads</td><td>Tabs: All, New, Closing, then one per enabled stage; search by name, phone, project, executive</td></tr>
+      <tr><td>Lead details</td><td>Header, next action, project / config / budget, stage steps, assignment, reassign, history timeline, Update status</td></tr>
+      <tr><td>Follow-ups</td><td>Today (Morning / Afternoon / Evening), Upcoming, Overdue; visit shortcuts</td></tr>
+      <tr><td>Deals</td><td>Pending (final negotiation), Requests, Rejected, Booked</td></tr>
+      <tr><td>Reports</td><td>Overview, leads by stage, executive-wise, hourly, sources; Today / Yesterday / Week / Month / All</td></tr>
+      <tr><td>Day summary</td><td>What happened today, visits, due today, pending</td></tr>
+      <tr><td>Team</td><td>The admin's executives, on / off switch, leads per executive, add executive</td></tr>
+      <tr><td>More</td><td>Only the modules the account is allowed to use</td></tr>
+    </table>
+  </div>
+
+  <h2>6. Where the data is stored (static phase)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Key (localStorage / sessionStorage)</th><th>Holds</th></tr>
+      <tr><td><code>sitecrm.accounts</code></td><td>Admins and executives, their features</td></tr>
+      <tr><td><code>sitecrm.leads</code></td><td>Leads with stage, notes and history</td></tr>
+      <tr><td><code>sitecrm.closereq</code></td><td>Closing requests (pending / approved / rejected)</td></tr>
+      <tr><td><code>sitecrm.session</code> (sessionStorage)</td><td>Who is signed in, per browser tab</td></tr>
+    </table>
+    <p class="tag" style="margin-top:10px;text-align:left">Replace <code>AccountsService</code>, <code>LeadsStore</code> and <code>AuthService.signIn()</code> with API calls when the API is ready.</p>
+  </div>
+</div>
+</body>
+</html>

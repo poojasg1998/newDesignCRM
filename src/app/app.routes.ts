@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
+import { authGuard, superGuard } from './core/auth.guard';
+import { ROUTE_PERMS } from './core/permissions';
 
 /** Screens that show the bottom tab bar live under the shell. Everything else is a pushed page. */
-export const routes: Routes = [
+const appRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./shared/tabs-shell.component').then(m => m.TabsShellComponent),
@@ -38,4 +40,11 @@ export const routes: Routes = [
   { path: 'logs', loadComponent: () => import('./pages/logs/logs.page').then(m => m.LogsPage) },
   { path: 'messages', loadComponent: () => import('./pages/messages/messages.page').then(m => m.MessagesPage) },
   { path: '**', redirectTo: 'home' },
+];
+
+/** Everything except /login needs a signed-in user. */
+export const routes: Routes = [
+  { path: 'login', loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage) },
+  { path: 'superadmin', canActivate: [superGuard], loadComponent: () => import('./pages/superadmin/superadmin.page').then(m => m.SuperadminPage) },
+  ...appRoutes.map(r => (r.path === '**' ? { path: '**', redirectTo: 'home' } : { ...r, canActivate: [authGuard], data: ROUTE_PERMS[r.path ?? ''] ? { perm: ROUTE_PERMS[r.path ?? ''] } : undefined })),
 ];

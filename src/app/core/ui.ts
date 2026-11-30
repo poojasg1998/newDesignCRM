@@ -7,7 +7,7 @@ export const TONE: Record<Tone, [bg: string, fg: string]> = {
 };
 export const AVT: Tone[] = ['blue', 'violet', 'teal', 'pink', 'amber', 'green', 'orange'];
 export const STAGE: Record<string, Tone> = {
-  'Fresh': 'blue', 'G.Followup': 'amber', 'NC': 'gray', 'USV Fix': 'violet', 'USV Done': 'teal', 'RSV Fix': 'violet', 'RSV Done': 'teal',
+  'Fresh': 'blue', 'Interested': 'green', 'Not Interested': 'red', 'G.Followup': 'amber', 'NC': 'gray', 'USV Fix': 'violet', 'USV Done': 'teal', 'RSV Fix': 'violet', 'RSV Done': 'teal',
   'FN Fix': 'pink', 'FN Done': 'green', 'Booked': 'green', 'Inactive': 'gray', 'Junk': 'red',
 };
 /** Lead source -> [tabler icon name, brand colour] */
@@ -37,3 +37,6 @@ export function callStat(n: string) {
   const h = hash(n), calls = h % 6, conn = calls ? (h >> 2) % (calls + 1) : 0;
   return { calls, conn, secs: conn * 148 + (conn ? h % 50 : 0) };
 }
+
+/** e.g. "Monday, 30 Nov 2026" (today's real date) */
+export const todayLabel = () => new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });

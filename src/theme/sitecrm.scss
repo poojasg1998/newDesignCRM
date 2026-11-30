@@ -723,3 +723,25 @@ ion-app,ion-router-outlet{font-family:Poppins,system-ui,sans-serif}
   .hib{width:36px;height:36px;font-size:19px}
   .pg{padding-left:12px;padding-right:12px}
 }
+
+/* Call stat cards: stop long labels ("Not connected") touching the edge, softer selected border */
+.sc{gap:9px;padding:11px 10px}
+.sc>div{min-width:0;flex:1}
+.sc p{overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.sc.on{border-color:color-mix(in srgb,currentColor 40%,transparent);box-shadow:0 4px 12px rgba(16,24,40,.08)}
+@media (max-width:380px){
+  .sc{padding:10px 8px;gap:7px}
+  .sc .it{width:32px;height:32px;font-size:17px}
+  .sc p{font-size:11px}
+  .sc b{font-size:18px}
+}
+.sc{background:color-mix(in srgb,currentColor 11%,#fff);border-color:color-mix(in srgb,currentColor 16%,transparent)}
+.sc.on{background:color-mix(in srgb,currentColor 15%,#fff);border-color:color-mix(in srgb,currentColor 45%,transparent)}
+html[data-theme=dark] .sc{background:color-mix(in srgb,currentColor 16%,#121A2E)}
+
+/* two-column form rows: let inputs shrink instead of overflowing */
+.g2>div{min-width:0}
+.g2 .inp{padding:0 10px}
+
+/* empty states: centre the icon */
+.plem i{margin-left:auto;margin-right:auto}

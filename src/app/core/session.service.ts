@@ -1,20 +1,29 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject, effect } from '@angular/core';
+import { AuthService } from './auth.service';
 
 /**
- * Who is logged in. The two prototypes (team leader "Kishor" and sales executive "Hemanth") are the same app with a role flag.
- * Static for now: later set from the login API response. The role is remembered in localStorage so it can be flipped in Settings.
+ * Who is using the app. Comes from the login (AuthService): admin gets the team-leader view, executive gets the executive view.
+ * The "Preview as" switch in Settings can override the view for design review (not saved).
  */
 export type Role = 'leader' | 'executive';
 
 @Injectable({ providedIn: 'root' })
 export class SessionService {
-  readonly role = signal<Role>(this.load());
+  private auth = inject(AuthService);
+  private override = signal<Role | null>(null);
+  /** a new sign-in clears any Settings preview override */
+  private reset = effect(() => { this.auth.user(); this.override.set(null); });
+
+  readonly role = computed<Role>(() => this.override() ?? (this.auth.user()?.role === 'executive' ? 'executive' : 'leader'));
   readonly isLeader = computed(() => this.role() === 'leader');
-  readonly name = computed(() => (this.isLeader() ? 'Kishor' : 'Hemanth'));
-  readonly fullName = computed(() => (this.isLeader() ? 'Kishor R' : 'Hemanth'));
-  readonly initials = computed(() => (this.isLeader() ? 'KR' : 'HM'));
+  private real = computed(() => !this.override() && !!this.auth.user());
+  readonly name = computed(() => (this.real() ? this.auth.user()!.name.split(' ')[0] : this.isLeader() ? 'Kishor' : 'Hemanth'));
+  readonly fullName = computed(() => (this.real() ? this.auth.user()!.name : this.isLeader() ? 'Kishor R' : 'Hemanth'));
+  readonly initials = computed(() => {
+    const n = this.fullName().trim().split(/\s+/);
+    return ((n[0]?.[0] ?? '') + (n[1]?.[0] ?? n[0]?.[1] ?? '')).toUpperCase();
+  });
   readonly title = computed(() => (this.isLeader() ? 'Team leader' : 'Sales executive'));
 
-  setRole(r: Role) { this.role.set(r); try { localStorage.setItem('sitecrm-role', r); } catch { /* ignore */ } }
-  private load(): Role { try { return localStorage.getItem('sitecrm-role') === 'executive' ? 'executive' : 'leader'; } catch { return 'leader'; } }
+  setRole(r: Role) { this.override.set(r); }
 }

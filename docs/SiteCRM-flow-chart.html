@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteCRM App Flow</title>
+<style>
+  :root{--navy:#0E1E3D;--blue:#2563EB;--blue50:#EEF4FF;--green:#12B76A;--green50:#ECFDF3;--amber:#F79009;--amber50:#FFFAEB;--red:#F04438;--red50:#FEF3F2;--violet:#7A5AF8;--violet50:#F4F3FF;--ink:#101828;--ink2:#475467;--line:#D0D5DD;--bg:#F5F7FB}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;padding:28px 18px 60px}
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{font-size:28px;color:var(--navy)} .sub{color:var(--ink2);margin:4px 0 26px}
+  h2{font-size:18px;margin:34px 0 4px;color:var(--navy)} h2+p{color:var(--ink2);font-size:13px;margin-bottom:14px}
+  .card{background:#fff;border:1px solid #EAECF0;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .row{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:wrap}
+  .col{display:flex;flex-direction:column;align-items:center;gap:0}
+  .box{border-radius:12px;padding:10px 14px;min-width:150px;max-width:220px;text-align:center;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:13px}
+  .box small{display:block;font-weight:400;color:var(--ink2);font-size:11.5px;margin-top:2px}
+  .b{background:var(--blue50);border-color:#B2CCFF;color:#1D4ED8}.g{background:var(--green50);border-color:#A6F4C5;color:#067647}
+  .a{background:var(--amber50);border-color:#FEDF89;color:#B54708}.r{background:var(--red50);border-color:#FECDCA;color:#B42318}
+  .v{background:var(--violet50);border-color:#D9D6FE;color:#5925DC}.n{background:var(--navy);border-color:var(--navy);color:#fff}.n small{color:#9FB0CF}
+  .arrow{color:var(--ink2);font-size:20px;line-height:1;padding:4px 10px;align-self:center}
+  .down{color:var(--ink2);font-size:20px;line-height:1;padding:3px 0;text-align:center}
+  .tag{font-size:11px;font-weight:600;color:var(--ink2);text-align:center;padding:2px 6px}
+  .split{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:2px}
+  .lane{display:flex;flex-direction:column;align-items:center;gap:0;flex:1;min-width:220px}
+  .lane>h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-top:1px solid #EAECF0;vertical-align:top}th{background:var(--bg);font-size:11.5px;color:var(--ink2);border-top:0}
+  code{background:var(--bg);border-radius:6px;padding:1px 6px;font-size:12px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}.legend span{font-size:12px;padding:3px 10px;border-radius:8px;border:1.5px solid}
+  @media print{body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SiteCRM mobile app: project flow</h1>
+  <p class="sub">Ionic + Angular app, static sample data saved in the browser (localStorage). Replace the stores with API calls when the API is ready.</p>
+  <div class="legend">
+    <span class="n" style="border-color:var(--navy)">Start / screen</span><span class="b">Super admin</span><span class="g">Admin</span><span class="v">Executive</span><span class="a">Approval / warning</span><span class="r">Blocked / rejected</span>
+  </div>
+
+  <h2>1. Sign in and who goes where</h2>
+  <p>One login page for everyone. The account decides which screens and features appear.</p>
+  <div class="card">
+    <div class="col">
+      <div class="box n">Login page<small>username + password</small></div><div class="down">&#8595;</div>
+      <div class="box a">Check account<small>exists, password right, account switched on?</small></div>
+      <div class="down">&#8595;</div>
+      <div class="split" style="width:100%">
+        <div class="lane"><div class="box b">Super admin<small>superadmin</small></div><div class="down">&#8595;</div><div class="box n">Client accounts console<small>create admins, pick their features</small></div></div>
+        <div class="lane"><div class="box g">Admin<small>team-leader view</small></div><div class="down">&#8595;</div><div class="box n">Home<small>all of their leads, executive filter, Needs action</small></div></div>
+        <div class="lane"><div class="box v">Executive<small>belongs to one admin</small></div><div class="down">&#8595;</div><div class="box n">Home<small>only the leads assigned to them</small></div></div>
+        <div class="lane"><div class="box r">Wrong password / switched off</div><div class="down">&#8595;</div><div class="box">Error message<small>stay on login</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. Super admin: create an admin and choose features</h2>
+  <p>The super admin controls which features each client admin gets. Executives inherit their admin's features, minus admin-only ones.</p>
+  <div class="card">
+    <div class="row">
+      <div class="box b">Add admin account<small>client name, admin name, username, password</small></div><div class="arrow">&#8594;</div>
+      <div class="box b">Choose features<small>toggle each one</small></div><div class="arrow">&#8594;</div>
+      <div class="box a">Rules checked<small>Assign leads goes with Add executive; Deals needs Closed + Add executive</small></div><div class="arrow">&#8594;</div>
+      <div class="box g">Save<small>share username + password with the client</small></div>
+    </div>
+    <table style="margin-top:18px">
+      <tr><th>Group</th><th>Features the super admin can switch on or off</th></tr>
+      <tr><td>Leads</td><td>Add lead, Assign leads</td></tr>
+      <tr><td>Team</td><td>Add executive, Team and attendance</td></tr>
+      <tr><td>Calling</td><td>Call details and recordings (off = only a call button, no call screens)</td></tr>
+      <tr><td>Stage updates</td><td>Follow up, Interested, Not interested, USV, RSV, FN, Closed (booked), Junk</td></tr>
+      <tr><td>Modules</td><td>Inventory, Deals, Reports, Automation, Assistant, Documents, WhatsApp, Contacts, Properties, Tasks, Planner and day summary, Logs</td></tr>
+    </table>
+  </div>
+
+  <h2>3. Admin: from executive to lead to stage</h2>
+  <div class="card">
+    <div class="row">
+      <div class="box g">Add executive<small>name, username, password</small></div><div class="arrow">&#8594;</div>
+      <div class="box g">Add lead<small>name, mobile, project, source, budget</small></div><div class="arrow">&#8594;</div>
+      <div class="box a">Assign to<small>only this admin's executives (none yet: "Add an executive first")</small></div><div class="arrow">&#8594;</div>
+      <div class="box n">New lead<small>stage New, counts as Untouched</small></div>
+    </div>
+    <div class="down" style="margin-top:6px">&#8595;</div>
+    <div class="row">
+      <div class="box g">Update status<small>only the stages switched on</small></div><div class="arrow">&#8594;</div>
+      <div class="box">Follow up / Interested<small>pick next date + time</small></div><div class="arrow">&#8594;</div>
+      <div class="box">USV &#8594; RSV &#8594; FN<small>site visits and negotiation</small></div><div class="arrow">&#8594;</div>
+      <div class="box g">Closed (booked)<small>date + time, books straight away</small></div>
+    </div>
+    <p class="tag" style="margin-top:10px">Not interested and Junk end the lead (shown as a red last step). A stage is ticked only if the lead really went through it.</p>
+  </div>
+
+  <h2>4. Closing a deal: executive request and admin approval</h2>
+  <p>An executive can never book a deal alone. The admin approves or rejects.</p>
+  <div class="card">
+    <div class="split">
+      <div class="lane"><h3>Executive</h3>
+        <div class="box v">Open a lead</div><div class="down">&#8595;</div>
+        <div class="box v">Update status &#8594; Closed<small>closing date + time</small></div><div class="down">&#8595;</div>
+        <div class="box a">Send request<small>lead keeps its stage; shows in Closing tab</small></div></div>
+      <div class="lane"><h3>Admin</h3>
+        <div class="box g">Bell + card on Home<small>also Deals &#8594; Requests, lead page</small></div><div class="down">&#8595;</div>
+        <div class="box a">Approve or Reject</div><div class="down">&#8595;</div>
+        <div class="split" style="gap:10px"><div class="box g">Approve<small>lead becomes Booked</small></div><div class="box r">Reject<small>lead returns to its stage; request goes to Rejected</small></div></div></div>
+    </div>
+    <p class="tag" style="margin-top:12px">If an admin closes a lead, it books directly with no request.</p>
+  </div>
+
+  <h2>5. Screens and where the numbers come from</h2>
+  <div class="card">
+    <table>
+      <tr><th>Screen</th><th>What it shows</th></tr>
+      <tr><td>Home</td><td>Total leads, follow-ups due, deals won; lead pipeline (New + enabled stages); Needs action tiles (only counts above 0); closing requests; today's follow-ups</td></tr>
+      <tr><td>Leads</td><td>Tabs: All, New, Closing, then one per enabled stage; search by name, phone, project, executive</td></tr>
+      <tr><td>Lead details</td><td>Header, next action, project / config / budget, stage steps, assignment, reassign, history timeline, Update status</td></tr>
+      <tr><td>Follow-ups</td><td>Today (Morning / Afternoon / Evening), Upcoming, Overdue; visit shortcuts</td></tr>
+      <tr><td>Deals</td><td>Pending (final negotiation), Requests, Rejected, Booked</td></tr>
+      <tr><td>Reports</td><td>Overview, leads by stage, executive-wise, hourly, sources; Today / Yesterday / Week / Month / All</td></tr>
+      <tr><td>Day summary</td><td>What happened today, visits, due today, pending</td></tr>
+      <tr><td>Team</td><td>The admin's executives, on / off switch, leads per executive, add executive</td></tr>
+      <tr><td>More</td><td>Only the modules the account is allowed to use</td></tr>
+    </table>
+  </div>
+
+  <h2>6. Where the data is stored (static phase)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Key (localStorage / sessionStorage)</th><th>Holds</th></tr>
+      <tr><td><code>sitecrm.accounts</code></td><td>Admins and executives, their features</td></tr>
+      <tr><td><code>sitecrm.leads</code></td><td>Leads with stage, notes and history</td></tr>
+      <tr><td><code>sitecrm.closereq</code></td><td>Closing requests (pending / approved / rejected)</td></tr>
+      <tr><td><code>sitecrm.session</code> (sessionStorage)</td><td>Who is signed in, per browser tab</td></tr>
+    </table>
+    <p class="tag" style="margin-top:10px;text-align:left">Replace <code>AccountsService</code>, <code>LeadsStore</code> and <code>AuthService.signIn()</code> with API calls when the API is ready.</p>
+  </div>
+</div>
+</body>
+</html>

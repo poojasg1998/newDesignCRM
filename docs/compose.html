@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>compose</title></head>
+<body style="margin:0;background:#000">
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(async () => {
+  const frames = await (await fetch('/frames.json')).json();
+  const imgs = await Promise.all(frames.map(f => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = '/' + f.file; })));
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  const COL = { 'SUPER ADMIN': '#7A5AF8', 'ADMIN': '#12B76A', 'EXECUTIVE': '#2563EB' };
+  const roles = ['SUPER ADMIN', 'ADMIN', 'EXECUTIVE'];
+  const SHOW = 3500, FADE = 350;
+
+  function rr(px, py, w, h, r) { x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath(); }
+  function wrapText(t, mx, my, maxW, lh) { const w = t.split(' '); let line = ''; for (const s of w) { const test = line ? line + ' ' + s : s; if (x.measureText(test).width > maxW && line) { x.fillText(line, mx, my); line = s; my += lh; } else line = test; } if (line) x.fillText(line, mx, my); return my + lh; }
+
+  function draw(i, alpha) {
+    const f = frames[i], col = COL[f.role];
+    x.fillStyle = '#0E1E3D'; x.fillRect(0, 0, 1280, 720);
+    const g = x.createRadialGradient(1100, 80, 20, 1100, 80, 600); g.addColorStop(0, 'rgba(37,99,235,.45)'); g.addColorStop(1, 'rgba(37,99,235,0)'); x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
+    // phone
+    const ph = 676, pw = ph * 390 / 844, px = 80, py = 22;
+    x.save(); x.globalAlpha = alpha; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 30;
+    rr(px - 8, py - 8, pw + 16, ph + 16, 38); x.fillStyle = '#05080F'; x.fill(); x.restore();
+    x.save(); x.globalAlpha = alpha; rr(px, py, pw, ph, 30); x.clip(); x.drawImage(imgs[i], px, py, pw, ph); x.restore();
+    // text panel
+    const tx = 500;
+    x.fillStyle = '#9FB0CF'; x.font = '600 15px Segoe UI, Arial'; x.fillText('SITECRM  ·  APP WALKTHROUGH', tx, 62);
+    roles.forEach((r, k) => { const bx = tx + k * 176; rr(bx, 90, 164, 36, 18); x.fillStyle = r === f.role ? COL[r] : 'rgba(255,255,255,.08)'; x.fill(); x.fillStyle = r === f.role ? '#fff' : '#7F91B3'; x.font = '700 13px Segoe UI, Arial'; x.textAlign = 'center'; x.fillText(r, bx + 82, 113); x.textAlign = 'left'; });
+    x.fillStyle = col; x.font = '700 18px Segoe UI, Arial'; x.fillText('STEP ' + (i + 1) + ' OF ' + frames.length, tx, 205);
+    x.fillStyle = '#fff'; x.font = '700 40px Segoe UI, Arial';
+    let y = wrapText(f.title, tx, 258, 700, 48);
+    x.fillStyle = '#C9D3E6'; x.font = '400 24px Segoe UI, Arial'; wrapText(f.text, tx, y + 14, 700, 34);
+    // progress
+    rr(tx, 660, 700, 8, 4); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill();
+    rr(tx, 660, 700 * (i + 1) / frames.length, 8, 4); x.fillStyle = col; x.fill();
+  }
+
+  const stream = c.captureStream(30);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => (rec.onstop = r));
+  rec.start(500);
+  for (let i = 0; i < frames.length; i++) {
+    const t0 = performance.now();
+    await new Promise(res => { const tick = () => { const t = performance.now() - t0; draw(i, Math.min(1, t / FADE)); if (t < SHOW) setTimeout(tick, 33); else res(); }; tick(); });
+  }
+  rec.stop(); await done;
+  await fetch('/save', { method: 'POST', body: new Blob(chunks, { type: 'video/webm' }) });
+  document.title = 'saved';
+})();
+</script>
+</body></html>

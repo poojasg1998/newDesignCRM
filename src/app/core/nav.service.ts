@@ -3,6 +3,8 @@ import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { SheetService } from './sheet.service';
+import { AuthService } from './auth.service';
+import { ToastService } from './toast.service';
 
 /** Where "back" goes (same map as the prototype's PARENT). */
 export const PARENT: Record<string, string> = {
@@ -15,6 +17,8 @@ export class NavService {
   private router = inject(Router);
   private nav = inject(NavController);
   private sheets = inject(SheetService);
+  private auth = inject(AuthService);
+  private toast = inject(ToastService);
   private loc = inject(Location);
 
   /** go('lead'), go('calls?tab=missed') — same strings as the prototype's data-go. Closes any open sheet. */
@@ -24,6 +28,14 @@ export class NavService {
     const queryParams: Record<string, string> = {};
     new URLSearchParams(q || '').forEach((v, k) => (queryParams[k] = v));
     this.nav.navigateForward('/' + path, { queryParams });
+  }
+  /**
+   * Call button. With the "Call details and recordings" feature: opens the Calls screen (connected, recordings, history).
+   * Without it: only places the call (static for now: a toast; later open the phone dialler with a tel: link) and shows no call screens.
+   */
+  call(name = '') {
+    if (this.auth.can('call_tracking')) { this.go('calls'); return; }
+    this.toast.show(name ? `Calling ${name}...` : 'Calling...');
   }
   /** Switch tab (no push animation). */
   tab(path: string) { this.sheets.close(); this.nav.navigateRoot('/' + path); }
